@@ -117,9 +117,9 @@ const UploadVideoCard: React.FC = () => {
   };
 
   return (
-    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg mb-8">
-      <h2 className="text-lg font-semibold text-gray-800 mb-2">動画をアップロード</h2>
-      <p className="text-sm text-gray-600 mb-4">
+    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg mb-8 dark:bg-gray-900/80">
+      <h2 className="text-lg font-semibold text-gray-800 mb-2 dark:text-gray-100">動画をアップロード</h2>
+      <p className="text-sm text-gray-600 mb-4 dark:text-gray-400">
         あなたの配信やレクチャー動画をアップロードして、あとで一覧から見返せるようにします！
       </p>
 
@@ -131,7 +131,7 @@ const UploadVideoCard: React.FC = () => {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="動画のタイトルを入力"
-            className="w-full mb-1 px-3 py-2 border border-gray-300 rounded-full text-sm"
+            className="w-full mb-1 px-3 py-2 border border-gray-300 rounded-full text-sm dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100 dark:placeholder:text-gray-500"
           />
         </label>
 
@@ -146,7 +146,10 @@ const UploadVideoCard: React.FC = () => {
                        file:rounded-full file:border-0
                        file:text-sm file:font-semibold
                        file:bg-pink-100 file:text-pink-700
-                       hover:file:bg-pink-200"
+                       hover:file:bg-pink-200
+                       dark:text-gray-300
+                       dark:file:bg-pink-900/40 dark:file:text-pink-300
+                       dark:hover:file:bg-pink-900/60"
           />
         </label>
 
@@ -161,15 +164,15 @@ const UploadVideoCard: React.FC = () => {
           {uploading ? "アップロード中..." : "アップロードする"}
         </button>
 
-        {error && <p className="text-xs text-red-500">{error}</p>}
+        {error && <p className="text-xs text-red-500 dark:text-red-400">{error}</p>}
 
         {uploadedUrl && (
           <div className="mt-4">
-            <p className="text-xs text-gray-600 mb-1">アップロードされた動画（プレビュー）</p>
+            <p className="text-xs text-gray-600 mb-1 dark:text-gray-400">アップロードされた動画（プレビュー）</p>
             <video
               src={uploadedUrl}
               controls
-              className="w-full rounded-xl border border-gray-200"
+              className="w-full rounded-xl border border-gray-200 dark:border-gray-700"
             />
           </div>
         )}
@@ -228,7 +231,7 @@ const AppHomeScreen: React.FC = () => {
   if (!profile) return <HomeSkeleton />;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-pink-50 to-purple-50">
+    <div className="min-h-screen bg-gradient-to-b from-pink-50 to-purple-50 dark:from-gray-950 dark:to-gray-900">
       <SlideDrawer
         isOpen={drawerOpen}
         onClose={() => setDrawerOpen(false)}
@@ -240,15 +243,15 @@ const AppHomeScreen: React.FC = () => {
       />
 
       {/* ヘッダー */}
-      <header className="bg-white/90 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-10">
+      <header className="bg-white/90 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-10 dark:bg-gray-900/90 dark:border-gray-800">
         <div className="flex items-center justify-between px-4 py-3">
           <div className="flex items-center space-x-4">
             <button
               onClick={() => setDrawerOpen(true)}
-              className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+              className="p-2 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-800"
               aria-label="メニューを開く"
             >
-              <Menu className="w-6 h-6 text-gray-700" />
+              <Menu className="w-6 h-6 text-gray-700 dark:text-gray-200" />
             </button>
             <h1 className="text-xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
               Ikumi
@@ -261,11 +264,11 @@ const AppHomeScreen: React.FC = () => {
               <input
                 type="text"
                 placeholder="動画を検索..."
-                onFocus={goToSearch}
-                className="w-full px-4 py-2 pl-10 bg-white border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+                onFocus={goToAllVideos}
+                className="w-full px-4 py-2 pl-10 bg-white border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100 dark:placeholder:text-gray-500"
                 aria-label="動画を検索"
               />
-              <Search className="absolute left-3 top-2.5 w-5 h-5 text-gray-400 pointer-events-none" />
+              <Search className="absolute left-3 top-2.5 w-5 h-5 text-gray-400 pointer-events-none dark:text-gray-500" />
             </div>
           </div>
 
@@ -295,7 +298,7 @@ const AppHomeScreen: React.FC = () => {
       <main className="flex-1 px-4 py-8 pb-28">
         <div className="flex items-center justify-center">
           <div className="w-20 h-20 bg-gradient-to-r from-pink-400 to-purple-500 rounded-full flex items-center justify-center shadow-lg">
-            <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center overflow-hidden">
+            <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center overflow-hidden dark:bg-gray-900">
               {profile?.avatar_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -312,53 +315,53 @@ const AppHomeScreen: React.FC = () => {
         </div>
 
         <div className="text-center mb-8 mt-8">
-          <h1 className="text-2xl font-bold text-gray-800 mb-2">
+          <h1 className="text-2xl font-bold text-gray-800 mb-2 dark:text-gray-100">
             {profile?.username || "ユーザー"}
           </h1>
-          <p className="text-gray-600">{profile?.bio || "よろしくお願いします！"}</p>
+          <p className="text-gray-600 dark:text-gray-400">{profile?.bio || "よろしくお願いします！"}</p>
         </div>
 
         {/* ★プロフィールカード（DB値反映） */}
-        <div className="bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg mb-8">
-          <h2 className="text-lg font-semibold text-gray-800 mb-4">プロフィール</h2>
+        <div className="bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg mb-8 dark:bg-gray-900/70">
+          <h2 className="text-lg font-semibold text-gray-800 mb-4 dark:text-gray-100">プロフィール</h2>
 
           <div className="grid grid-cols-3 gap-4 mb-6">
             <div className="text-center">
-              <div className="text-xl font-bold text-gray-800">1,234</div>
-              <div className="text-xs text-gray-600">フォロワー</div>
+              <div className="text-xl font-bold text-gray-800 dark:text-gray-100">1,234</div>
+              <div className="text-xs text-gray-600 dark:text-gray-400">フォロワー</div>
             </div>
             <div className="text-center">
-              <div className="text-xl font-bold text-gray-800">567</div>
-              <div className="text-xs text-gray-600">フォロー中</div>
+              <div className="text-xl font-bold text-gray-800 dark:text-gray-100">567</div>
+              <div className="text-xs text-gray-600 dark:text-gray-400">フォロー中</div>
             </div>
             <div className="text-center">
-              <div className="text-xl font-bold text-gray-800">89</div>
-              <div className="text-xs text-gray-600">配信本数</div>
+              <div className="text-xl font-bold text-gray-800 dark:text-gray-100">89</div>
+              <div className="text-xs text-gray-600 dark:text-gray-400">配信本数</div>
             </div>
           </div>
 
           <div className="space-y-3">
             {/* お子様 */}
-            <div className="flex items-center space-x-3 p-3 rounded-xl bg-gradient-to-r from-pink-50 to-purple-50">
+            <div className="flex items-center space-x-3 p-3 rounded-xl bg-gradient-to-r from-pink-50 to-purple-50 dark:from-gray-800 dark:to-gray-800">
               <div className="w-8 h-8 bg-gradient-to-r from-pink-400 to-purple-500 rounded-full flex items-center justify-center">
                 <Baby className="w-4 h-4 text-white" />
               </div>
               <div className="flex-1">
-                <p className="font-medium text-gray-800 text-sm">お子様</p>
-                <p className="text-xs text-gray-600">
+                <p className="font-medium text-gray-800 text-sm dark:text-gray-100">お子様</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400">
                   {profile?.children_info || "未設定"} {/* ★ハードコード→DB値 */}
                 </p>
               </div>
             </div>
 
             {/* 住んでいる町 */}
-            <div className="flex items-center space-x-3 p-3 rounded-xl bg-gradient-to-r from-purple-50 to-pink-50">
+            <div className="flex items-center space-x-3 p-3 rounded-xl bg-gradient-to-r from-purple-50 to-pink-50 dark:from-gray-800 dark:to-gray-800">
               <div className="w-8 h-8 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full flex items-center justify-center">
                 <MapPin className="w-4 h-4 text-white" />
               </div>
               <div className="flex-1">
-                <p className="font-medium text-gray-800 text-sm">住んでいる町</p>
-                <p className="text-xs text-gray-600">
+                <p className="font-medium text-gray-800 text-sm dark:text-gray-100">住んでいる町</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400">
                   {profile?.location || "未設定"} {/* ★ハードコード→DB値 */}
                 </p>
               </div>
@@ -373,25 +376,25 @@ const AppHomeScreen: React.FC = () => {
         <div className="grid grid-cols-2 gap-4 mb-8">
           <button
             onClick={goToLives}
-            className="text-left bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300"
+            className="text-left bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 dark:bg-gray-900/70"
           >
             <div className="w-12 h-12 bg-gradient-to-r from-pink-400 to-purple-500 rounded-xl flex items-center justify-center mb-4">
               <Monitor className="w-6 h-6 text-white" />
             </div>
-            <h3 className="font-semibold text-gray-800 mb-1">ライブ配信</h3>
-            <p className="text-sm text-gray-600">配信を探す</p>
+            <h3 className="font-semibold text-gray-800 mb-1 dark:text-gray-100">ライブ配信</h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400">配信を探す</p>
           </button>
 
           {/* 🎬 お気に入り動画カード → /my-videos */}
           <button
             onClick={goToMyVideos}
-            className="text-left bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
+            className="text-left bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer dark:bg-gray-900/70"
           >
             <div className="w-12 h-12 bg-gradient-to-r from-purple-400 to-pink-500 rounded-xl flex items-center justify-center mb-4">
               <Play className="w-6 h-6 text-white" />
             </div>
-            <h3 className="font-semibold text-gray-800 mb-1">動画</h3>
-            <p className="text-sm text-gray-600">My Videos</p>
+            <h3 className="font-semibold text-gray-800 mb-1 dark:text-gray-100">動画</h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400">My Videos</p>
           </button>
         </div>
       </main>

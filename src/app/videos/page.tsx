@@ -90,9 +90,9 @@ const VideosPage: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-pink-50 to-purple-50 pb-20 relative">
+    <div className="min-h-screen bg-gradient-to-b from-pink-50 to-purple-50 pb-20 relative dark:from-gray-950 dark:to-gray-900">
       {/* ヘッダー */}
-      <header className="bg-white/90 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-20">
+      <header className="bg-white/90 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-20 dark:bg-gray-900/90 dark:border-gray-800">
         <div className="flex items-center justify-between px-4 py-3">
           <h1 className="text-xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
             みんなの動画
@@ -104,9 +104,9 @@ const VideosPage: React.FC = () => {
                 placeholder="動画を検索..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full px-4 py-2 pl-10 bg-white border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+                className="w-full px-4 py-2 pl-10 bg-white border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100 dark:placeholder:text-gray-500"
               />
-              <Search className="absolute left-3 top-2.5 w-5 h-5 text-gray-400" />
+              <Search className="absolute left-3 top-2.5 w-5 h-5 text-gray-400 dark:text-gray-500" />
             </div>
           </div>
         </div>
@@ -115,11 +115,11 @@ const VideosPage: React.FC = () => {
       {/* メイン */}
       <main className="container mx-auto px-4 py-6">
         {loading ? (
-          <p className="text-center text-gray-500">読み込み中...</p>
+          <p className="text-center text-gray-500 dark:text-gray-400">読み込み中...</p>
         ) : error ? (
-          <p className="text-center text-red-500 text-sm">{error}</p>
+          <p className="text-center text-red-500 text-sm dark:text-red-400">{error}</p>
         ) : filteredVideos.length === 0 ? (
-          <p className="text-center text-gray-500">
+          <p className="text-center text-gray-500 dark:text-gray-400">
             条件に合う動画がありません。
           </p>
         ) : (
@@ -127,7 +127,7 @@ const VideosPage: React.FC = () => {
             {filteredVideos.map((video) => (
               <div
                 key={video.id}
-                className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all overflow-hidden group"
+                className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all overflow-hidden group dark:bg-gray-900"
               >
                 {/* サムネイル（動画プレビュー） */}
                 <div
@@ -149,11 +149,11 @@ const VideosPage: React.FC = () => {
 
                 {/* 動画情報 */}
                 <div className="p-4">
-                  <h3 className="text-sm font-semibold line-clamp-2 mb-1 text-gray-800 group-hover:text-pink-600 transition-colors">
+                  <h3 className="text-sm font-semibold line-clamp-2 mb-1 text-gray-800 group-hover:text-pink-600 transition-colors dark:text-gray-100 dark:group-hover:text-pink-400">
                     {video.title}
                   </h3>
-                  <p className="text-xs text-gray-600">{video.channel}</p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-gray-600 dark:text-gray-400">{video.channel}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-500">
                     {video.views} 回視聴・
                     {video.uploadTime
                       ? new Date(video.uploadTime).toLocaleDateString("ja-JP")
@@ -199,5 +199,3 @@ const VideosPage: React.FC = () => {
 };
 
 export default VideosPage;
-
-BottomNav
